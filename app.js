@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var WA = ''; // رقم الواتساب — بيتضاف لما يتحدد
+  var WA = '201000000000'; // رقم تجريبي — بيتغيّر برقم العميل
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- روابط الطلب ---------- */
