@@ -343,7 +343,7 @@
         </div>
       </div>
       <div class="tv__base"><i></i><i></i></div>
-      <p class="tv__brand">كاتاكيتو</p>
+      <p class="tv__brand" data-k="brand">كاتاكيتو</p>
     </div>
 
     <div class="tv__copy reveal">
@@ -363,21 +363,21 @@
     <div class="grid">
       <article class="pcard reveal">
         <div class="mini-bar mini-bar--classic" aria-hidden="true"><i></i><span>كاتاكيتو</span></div>
-        <h3>كاتاكيتو كلاسيك</h3>
-        <p>شوكولاتة بلجيكي بالبسكويت المقرمش.</p>
-        <div class="pcard__foot"><b>٤٥ ج</b><a class="btn" data-order="كاتاكيتو كلاسيك" href="#">اطلب</a></div>
+        <h3 data-k="p0.name">كاتاكيتو كلاسيك</h3>
+        <p data-k="p0.desc">شوكولاتة بلجيكي بالبسكويت المقرمش.</p>
+        <div class="pcard__foot"><b data-k="p0.price">٤٥ ج</b><a class="btn" data-k="p0.order" data-order="كاتاكيتو كلاسيك" href="#">اطلب</a></div>
       </article>
       <article class="pcard reveal">
         <div class="mini-bar mini-bar--hazel" aria-hidden="true"><i></i><span>كاتاكيتو</span></div>
-        <h3>كاتاكيتو بندق</h3>
-        <p>شوكولاتة بالبندق المحمص وقطع كرملة.</p>
-        <div class="pcard__foot"><b>٦٥ ج</b><a class="btn" data-order="كاتاكيتو بندق" href="#">اطلب</a></div>
+        <h3 data-k="p1.name">كاتاكيتو بندق</h3>
+        <p data-k="p1.desc">شوكولاتة بالبندق المحمص وقطع كرملة.</p>
+        <div class="pcard__foot"><b data-k="p1.price">٦٥ ج</b><a class="btn" data-k="p1.order" data-order="كاتاكيتو بندق" href="#">اطلب</a></div>
       </article>
       <article class="pcard reveal">
         <div class="mini-bar mini-bar--dark" aria-hidden="true"><i></i><span>كاتاكيتو</span></div>
-        <h3>كاتاكيتو دارك ٧٠٪</h3>
-        <p>دارك بلجيكي بكرملة مالح وملح البحر.</p>
-        <div class="pcard__foot"><b>٥٥ ج</b><a class="btn" data-order="كاتاكيتو دارك ٧٠٪" href="#">اطلب</a></div>
+        <h3 data-k="p2.name">كاتاكيتو دارك ٧٠٪</h3>
+        <p data-k="p2.desc">دارك بلجيكي بكرملة مالح وملح البحر.</p>
+        <div class="pcard__foot"><b data-k="p2.price">٥٥ ج</b><a class="btn" data-k="p2.order" data-order="كاتاكيتو دارك ٧٠٪" href="#">اطلب</a></div>
       </article>
     </div>
   </section>
@@ -387,10 +387,10 @@
     <div class="cta__glow" aria-hidden="true"></div>
     <div class="cta__copy reveal">
       <h2 id="cta-h">خد القرمشة معاك</h2>
-      <p>توصيل في إسكندرية والقاهرة. الطلب على واتساب في دقيقة.</p>
+      <p data-k="delivery">توصيل في إسكندرية والقاهرة. الطلب على واتساب في دقيقة.</p>
       <div class="cta__actions">
         <a class="btn btn--solid" data-order="علبة كاتاكيتو" href="#">اطلب على واتساب</a>
-        <a class="btn btn--ghost" href="tel:+201000000000" dir="ltr">0100 000 0000</a>
+        <a class="btn btn--ghost" href="tel:+201000000000" dir="ltr"><span data-k="phonePretty">0100 000 0000</span></a>
       </div>
     </div>
   </section>
@@ -440,6 +440,8 @@
   </g>
 </svg>
 
+<script src="data-katakito.js?v=1"></script>
+<script src="cloud.js?v=1"></script>
 <script src="app.js?v=3" defer></script>
 </body>
 </html>

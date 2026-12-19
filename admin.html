@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1a0f0b">
+<title>لوحة الإدارة | كاتاكيتو</title>
+<style>
+  :root{--ink:#1a0f0b;--cream:#f7efe4;--gold:#c99a4b;--red:#b23a2e;--line:#e6d8c6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header b{font-size:17px}
+  header a{color:var(--gold);text-decoration:none;font-size:14px}
+  main{max-width:720px;margin:0 auto;padding:16px 14px 80px}
+  .gate{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .gate h1{font-size:20px;margin:0 0 6px}
+  .gate p{color:#7a6a58;font-size:14px;margin:0 0 16px}
+  label{display:block;font-size:13.5px;color:#7a6a58;margin:12px 0 6px}
+  input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+  textarea{min-height:80px;resize:vertical}
+  .btn{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:700 16px system-ui;cursor:pointer}
+  .btn--sm{display:inline-block;width:auto;margin:0;padding:9px 14px;font-size:14px}
+  .btn--danger{background:var(--red)}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:700 15px system-ui;color:#7a6a58}
+  .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .muted{color:#7a6a58;font-size:13px}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pill{display:inline-block;background:#f2e8da;border-radius:999px;padding:4px 10px;font-size:12.5px;margin:2px 4px 2px 0}
+  .toast{position:fixed;bottom:16px;left:16px;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font:700 13px system-ui;opacity:0;transition:.2s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <b>كاتاكيتو · الإدارة</b>
+  <a href="index.html">عرض الموقع ↗</a>
+</header>
+
+<section class="gate" id="gate" hidden>
+  <h1>لوحة الإدارة</h1>
+  <p>اكتب كلمة السر عشان تعدّل الموقع.</p>
+  <label for="pw">كلمة السر</label>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+  <p class="muted" id="err" style="color:var(--red)"></p>
+  <button class="btn" id="go" type="button">دخول</button>
+</section>
+
+<div id="app" hidden>
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-tab="shop" class="on" type="button">بيانات المحل</button>
+      <button data-tab="products" type="button">المنتجات</button>
+    </nav>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data-katakito.js?v=1"></script>
+<script src="cloud.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'katakito_store_v1';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    var d = window.KATAKITO.load();
+    if (s && typeof s === 'object') {
+      d.settings = Object.assign(d.settings, s.settings || {});
+      if (Array.isArray(s.products) && s.products.length) d.products = s.products;
+    }
+    return d;
+  }
+  function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); toast('اتحفظ — هيظهر على الموقع'); }
+  var data = null, tab = 'shop';
+
+  function viewShop() {
+    var s = data.settings;
+    var f = [['brand', 'اسم المحل'], ['tagline', 'السطر التعريفي'], ['phonePretty', 'رقم التليفون زي ما يظهر'], ['whatsapp', 'رقم الواتساب (بكود الدولة، مثال 201234567890)'], ['delivery', 'سطر التوصيل'], ['adminPassword', 'كلمة سر اللوحة']];
+    $('#view').innerHTML = '<div class="card">' + f.map(function (x) {
+      var v = s[x[0]] == null ? '' : s[x[0]];
+      return '<label for="s_' + x[0] + '">' + x[1] + '</label>' + (x[0] === 'delivery' ? '<textarea id="s_' + x[0] + '">' + v + '</textarea>' : '<input id="s_' + x[0] + '" value="' + String(v).replace(/"/g, '&quot;') + '">');
+    }).join('') + '<button class="btn" id="save" type="button">حفظ</button></div>';
+    $('#save').onclick = function () {
+      f.forEach(function (x) { data.settings[x[0]] = ($('#s_' + x[0]) || {}).value || ''; });
+      save(data);
+    };
+  }
+
+  function viewProducts() {
+    $('#view').innerHTML = data.products.map(function (p, i) {
+      return '<div class="card"><h3>' + (p.name || 'منتج') + '</h3><span class="pill">' + (p.price || '') + '</span>' +
+        '<label for="n' + i + '">اسم المنتج</label><input id="n' + i + '" value="' + String(p.name || '').replace(/"/g, '&quot;') + '">' +
+        '<label for="d' + i + '">الوصف</label><textarea id="d' + i + '">' + (p.desc || '') + '</textarea>' +
+        '<label for="p' + i + '">السعر زي ما يظهر (مثال: ٤٥ ج)</label><input id="p' + i + '" value="' + String(p.price || '').replace(/"/g, '&quot;') + '">' +
+        '<div class="row"><button class="btn btn--sm" data-save="' + i + '" type="button">حفظ</button></div></div>';
+    }).join('') + '<button class="btn" id="add" type="button">+ منتج جديد</button>';
+    $$('[data-save]').forEach(function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-save');
+        data.products[i] = { name: $('#n' + i).value, desc: $('#d' + i).value, price: $('#p' + i).value };
+        save(data);
+        viewProducts();
+      };
+    });
+    $('#add').onclick = function () {
+      data.products.push({ name: 'منتج جديد', desc: '', price: '٠ ج' });
+      save(data);
+      viewProducts();
+    };
+  }
+
+  var VIEWS = { shop: viewShop, products: viewProducts };
+  function go(t) { tab = t; $$('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === t); }); VIEWS[t](); }
+  $$('#tabs button').forEach(function (b) { b.onclick = function () { go(b.getAttribute('data-tab')); }; });
+
+  $('#go').onclick = function () {
+    var pw = $('#pw').value;
+    var want = (load().settings.adminPassword || 'admin123');
+    if (pw !== want) { $('#err').textContent = 'كلمة السر غلط'; return; }
+    sessionStorage.setItem('katakito_admin', '1');
+    $('#gate').hidden = true; $('#app').hidden = false;
+    data = load(); go(tab);
+  };
+  if (sessionStorage.getItem('katakito_admin')) { $('#gate').hidden = true; $('#app').hidden = false; data = load(); go(tab); }
+  else { $('#gate').hidden = false; }
+})();
+</script>
+</body>
+</html>

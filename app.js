@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var WA = '201000000000'; // رقم تجريبي — بيتغيّر برقم العميل
+  var WA = (window.KATAKITO_WA || '201000000000'); // رقم الواتساب — بيتغير من لوحة الإدارة
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- روابط الطلب ---------- */
