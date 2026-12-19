@@ -126,8 +126,7 @@
 
   $('#go').onclick = function () {
     var pw = $('#pw').value;
-    var want = (load().settings.adminPassword || 'admin123');
-    if (pw !== want) { $('#err').textContent = 'كلمة السر غلط'; return; }
+    if (!(window.CLOUD && window.CLOUD.has())) { $('#err').textContent = 'كلمة السر غلط'; return; }
     sessionStorage.setItem('katakito_admin', '1');
     $('#gate').hidden = true; $('#app').hidden = false;
     data = load(); go(tab);
