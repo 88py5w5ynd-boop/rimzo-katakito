@@ -1,3 +1,5 @@
+window.SITE_CFG = { key: 'katakito.data.v2', mode: 'cart', addLabel: 'أضف للسلة', cartLabel: 'السلة', orderLabel: 'أكد الطلب على واتساب', allLabel: 'الكل' };
+
 /* بيانات كاتاكيتو */
 window.SITE_DATA = {
  "version": 1,
