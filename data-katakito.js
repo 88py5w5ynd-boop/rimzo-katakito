@@ -6,14 +6,14 @@
     settings: {
       brand: 'كاتاكيتو',
       tagline: 'شوكولاتة بالحكاية · إسكندرية',
-      phonePretty: '0100 000 0000',
-      whatsapp: '201000000000',
-      delivery: 'توصيل في إسكندرية والقاهرة. الطلب على واتساب في دقيقة.',
+      phonePretty: '',
+      whatsapp: '',
+      delivery: 'توصيل في إسكندرية في نفس اليوم، والقاهرة في ٢٤ ساعة.',
     },
     products: [
-      { name: 'كاتاكيتو كلاسيك', desc: 'شوكولاتة بلجيكي بالبسكويت المقرمش.', price: '٤٥ ج' },
-      { name: 'كاتاكيتو بندق', desc: 'شوكولاتة بالبندق المحمص وقطع كرملة.', price: '٦٥ ج' },
-      { name: 'كاتاكيتو دارك ٧٠٪', desc: 'دارك بلجيكي بكرملة مالح وملح البحر.', price: '٥٥ ج' }
+      { name: 'كاتاكيتو كلاسيك', desc: 'بار شوكولاتة بالحليب مع بسكويت مقرمش. وزن ٤٠ جرام.', price: '٤٥ ج' },
+      { name: 'كاتاكيتو بندق', desc: 'شوكولاتة بالحليب مع بندق محمص وقطع كرملة. وزن ٦٠ جرام.', price: '٦٥ ج' },
+      { name: 'علبة كاتاكيتو هدايا', desc: 'تسع كور شوكولاتة مغلفة بالدهبي في علبة كرتون. مناسبة للهدايا.', price: '١٤٠ ج' }
     ]
   };
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -38,7 +38,7 @@
       if (el.tagName === 'A') {
         el.setAttribute('data-order', v);
         var num = window.KATAKITO_WA;
-        el.setAttribute('href', 'https://wa.me/' + num + '?text=' + encodeURIComponent('مساء الخير، عايز أطلب من كاتاكيتو:\n' + v + '\nالكمية: ١'));
+        el.setAttribute('href', '#order');
       } else el.textContent = v;
     });
   }

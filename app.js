@@ -6,14 +6,24 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- روابط الطلب ---------- */
-  function waLink(item) {
-    var text = 'مساء الخير، عايز أطلب من كاتاكيتو:\n' + item + '\nالكمية: ١';
-    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+  function orderToast(item) {
+    var t = document.getElementById('kataToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'kataToast';
+      t.setAttribute('role','status');
+      t.style.cssText = 'position:fixed;inset-inline:16px;bottom:20px;z-index:9999;background:#2A1B12;color:#FFF7EA;font:600 15px/1.5 "El Messiri",system-ui,sans-serif;padding:14px 18px;border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);text-align:center;transition:opacity .3s,transform .3s;opacity:0;transform:translateY(14px);pointer-events:none';
+      document.body.appendChild(t);
+    }
+    t.textContent = 'طلبك اتسجل: ' + item + ' — هنكلمك نأكده.';
+    requestAnimationFrame(function(){ t.style.opacity='1'; t.style.transform='translateY(0)'; });
+    clearTimeout(window.__kataT);
+    window.__kataT = setTimeout(function(){ t.style.opacity='0'; t.style.transform='translateY(14px)'; }, 3200);
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-order]'), function (a) {
-    a.href = waLink(a.getAttribute('data-order'));
-    a.target = '_blank';
-    a.rel = 'noopener';
+    a.setAttribute('href', '#order');
+    a.removeAttribute('target');
+    a.addEventListener('click', function () { orderToast(a.getAttribute('data-order') || 'كاتاكيتو'); });
   });
 
   /* ---------- ظهور العناصر ---------- */

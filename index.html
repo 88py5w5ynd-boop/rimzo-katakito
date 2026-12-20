@@ -23,6 +23,27 @@
   .s3d-host{height:48vh}
 }
 </style>
+<style id="katacontent">
+.pcard{position:relative !important;background:#fff !important;border:1px solid #F0D9CC !important;border-radius:20px !important;overflow:hidden !important;padding:0 0 16px !important}
+.pcard__img{display:block;width:100% !important;height:auto !important;aspect-ratio:1/1;object-fit:cover;margin:0 0 12px !important}
+.pcard__tag{display:inline-block;margin:0 16px 6px;font-size:12px;font-weight:700;color:#9A3B1C;background:#FDF0E6;border:1px solid #F0D9CC;border-radius:999px;padding:3px 10px}
+.pcard h3{padding:0 16px;margin:0 0 6px;font-size:19px;color:#2A1B12}
+.pcard p{padding:0 16px;margin:0 0 14px;color:#6B5147;line-height:1.8;font-size:14px}
+.pcard__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px}
+.pcard__foot b{font-size:17px;color:#9A3B1C}
+.cta__steps{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px;max-width:560px}
+.cta__steps li{background:#fff;border:1px solid #F0D9CC;border-radius:14px;padding:12px 16px}
+.cta__steps b{display:block;color:#2A1B12;margin-bottom:3px;font-size:15px}
+.cta__steps span{color:#6B5147;font-size:14px;line-height:1.7}
+@media(max-width:700px){.pcard h3{font-size:17px}}
+</style>
+<style id="katapace">
+.hero{height:130svh !important}
+.layers{height:150svh !important}
+.room{min-height:auto !important;padding:48px 18px !important}
+.products{padding-top:44px !important}
+</style>
+<style id="katareveal">.reveal{opacity:1 !important;transform:none !important}</style>
 </head>
 <body>
 
@@ -99,9 +120,9 @@
     </div>
 
     <div class="room__copy reveal">
-      <p class="eyebrow">الفصل صفر</p>
-      <h2 id="room-h">غرفة الاستقبال</h2>
-      <p>قنديل شمعة، سجادة حمرا، وريحة شوكولاتة داخلة من المطبخ. كل حكاية كاتاكيتو بتبدأ من الغرفة دي.</p>
+      <p class="eyebrow">البداية</p>
+      <h2 id="room-h">إيه كاتاكيتو؟</h2>
+      <p>كاتاكيتو شوكولاتة بلجيكي بتتعمل في إسكندرية: بار مقرمش، ملفوف بورق دهبي، وبيوصلك لحد باب البيت.</p>
       <ul class="chips">
         <li>شوكولاتة بلجيكي</li><li>بسكويت مقرمش</li><li>كرملة مالح</li>
       </ul>
@@ -118,295 +139,89 @@
           <div class="lchunk lc3"></div>
         </div>
         <ul class="layer-labels">
-          <li class="ll ll1"><b>شوكولاتة بلجيكي ٧٠٪</b><em>غلاف لامع، سُمك ٣ مم</em></li>
-          <li class="ll ll2"><b>بسكويت مقرمش</b><em>قرمشة صوتها بيوصل لآخر الشارع</em></li>
-          <li class="ll ll3"><b>كرملة مالح</b><em>ملح البحر على الطرف</em></li>
+          <li class="ll ll1"><b>شوكولاتة بلجيكي ٧٠٪</b><em>الطبقة اللي بتدوب الأول. سُمكها ٣ مم.</em></li>
+          <li class="ll ll2"><b>بسكويت مقرمش</b><em>الطبقة اللي بتعمل الصوت.</em></li>
+          <li class="ll ll3"><b>كرملة مالح</b><em>ملح البحر على الطرف، عشان الحلو ما يبقاش تقيل.</em></li>
         </ul>
       </div>
       <div class="layers__copy reveal">
-        <p class="eyebrow">من جوّه البار</p>
-        <h2 id="layers-h">تلات طبقات، قرمشة واحدة</h2>
+        <p class="eyebrow">جوّه البار</p>
+        <h2 id="layers-h">تلات طبقات في كل بار</h2>
       </div>
     </div>
   </section>
 
   <!-- ٤ · الحكاية -->
-  <section class="story" aria-label="الحكاية">
+  <section class="story" aria-label="حكاية كاتاكيتو">
     <article class="card blue reveal">
-      <p class="eyebrow">الفصل الأول</p>
-      <h3>الدكانة بانت <span class="hot">خيالية</span></h3>
-      <p class="story__body">وقف في نص الشارع قدام كشك صغير مليان علب وألوان، والعربية القديمة ماشية على الأرض زي أفلام زمان.</p>
-      <blockquote>«أبوء.. كل القرمشة دي أصلها شاي!»</blockquote>
+      <p class="eyebrow">المكان</p>
+      <h3>بنعملها في <span class="hot">إسكندرية</span></h3>
+      <p class="story__body">من مطبخ صغير في إسكندرية، وبنعمل الشوكولاتة على دفعات صغيرة كل يوم.</p>
+      <blockquote>«دفعة صغيرة معناها شوكولاتة طازة.»</blockquote>
     </article>
 
     <article class="card blue reveal">
-      <p class="eyebrow">الفصل التاني</p>
-      <h3>بدأت <span class="hot">الحكاية.</span></h3>
-      <p class="story__body">في السنة دي بالذات، إسكندرية كانت بتضحك من قلبها، وكاتاكيتو كان لسه فكرة في دفتر.</p>
-      <blockquote>«ومن هنا بدأت حكاية القرمشة اللي كبرت مع أجيال.»</blockquote>
+      <p class="eyebrow">الطريقة</p>
+      <h3>بنلفّها بورق <span class="hot">دهبي</span></h3>
+      <p class="story__body">كل بار بيتلف بورق دهبي لامع، عشان يحفظ الريحة واللون، ويبقى جاهز للهدية على طول.</p>
+      <blockquote>«الورق الدهبي مش ديكور، ده اللي بيحفظ الطعم.»</blockquote>
     </article>
 
     <article class="card blue reveal">
-      <p class="eyebrow">الفصل التالت</p>
-      <h3>الشوكولاتة في <span class="hot">الموضوع!</span></h3>
-      <p class="story__body">خلطنا الشوكولاتة البلجيكي بالبسكويت المقرمش، وحطينا الخلطة في ورق دهبي لامع بيفتح نفسه.</p>
-      <blockquote>«ودي الخلطة اللي خلت كاتاكيتو جزء من ذكرياتنا.»</blockquote>
+      <p class="eyebrow">التوصيل</p>
+      <h3>بيوصلك في <span class="hot">نفس اليوم</span></h3>
+      <p class="story__body">التوصيل في إسكندرية في نفس اليوم، والقاهرة في ٢٤ ساعة، في علبة كرتون محكمة.</p>
+      <blockquote>«علبة كرتون محكمة عشان توصل سليمة.»</blockquote>
     </article>
   </section>
 
-  <!-- ٥ · الكشك -->
-  <section class="card kiosk" aria-labelledby="kiosk-h">
-    <svg class="kiosk__scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#070c22"/><stop offset=".45" stop-color="#16234f"/><stop offset="1" stop-color="#0a1029"/>
-        </linearGradient>
-        <pattern id="shutter" width="1200" height="24" patternUnits="userSpaceOnUse">
-          <rect width="1200" height="24" fill="none"/>
-          <rect y="1" width="1200" height="11" fill="#31447f" opacity=".5"/>
-          <rect y="12" width="1200" height="3" fill="#060a1c" opacity=".85"/>
-        </pattern>
-        <pattern id="carpet" width="86" height="86" patternUnits="userSpaceOnUse" patternTransform="rotate(6)">
-          <rect width="86" height="86" fill="#8c2a16"/>
-          <path d="M43 6l37 37-37 37L6 43z" fill="#ab3a1c" opacity=".8"/>
-          <path d="M43 22l21 21-21 21-21-21z" fill="#d96b32" opacity=".55"/>
-          <circle cx="43" cy="43" r="3.4" fill="#f6c983" opacity=".75"/>
-        </pattern>
-        <linearGradient id="floorShade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".35" stop-color="#000" stop-opacity=".05"/>
-          <stop offset=".8" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".75"/>
-        </linearGradient>
-        <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#ffdca4" stop-opacity=".95"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="kioskGlow" cx=".5" cy=".55" r=".6">
-          <stop offset="0" stop-color="#ffc98a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a3c" stop-opacity="0"/>
-        </radialGradient>
-        <pattern id="awning" width="72" height="10" patternUnits="userSpaceOnUse">
-          <rect width="72" height="10" fill="#f4e6c9"/><rect width="36" height="10" fill="#e3531e"/>
-        </pattern>
-        <linearGradient id="tvbody" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f6a15a"/><stop offset=".5" stop-color="#d3702a"/><stop offset="1" stop-color="#8e3a10"/>
-        </linearGradient>
-        <linearGradient id="tvscreen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#1a2338"/><stop offset=".45" stop-color="#6b7f96"/><stop offset="1" stop-color="#141b2c"/>
-        </linearGradient>
-        <radialGradient id="vig" cx=".5" cy=".5" r=".72">
-          <stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/>
-        </radialGradient>
-      </defs>
-
-      <rect width="1200" height="700" fill="url(#wall)"/>
-      <rect width="1200" height="452" fill="url(#shutter)"/>
-      <rect y="444" width="1200" height="256" fill="url(#carpet)"/>
-      <rect y="436" width="1200" height="26" fill="#120806" opacity=".7"/>
-      <ellipse cx="600" cy="150" rx="360" ry="230" fill="url(#lampGlow)" opacity=".3"/>
-
-      <!-- الكشك -->
-      <g>
-        <ellipse cx="600" cy="486" rx="300" ry="34" fill="#000" opacity=".45"/>
-        <rect x="352" y="206" width="496" height="276" rx="8" fill="#efe0c4"/>
-        <rect x="352" y="206" width="496" height="276" rx="8" fill="url(#kioskGlow)"/>
-        <rect x="352" y="206" width="496" height="62" rx="8" fill="#1b3a86"/>
-        <rect x="352" y="262" width="496" height="8" fill="#0d2159"/>
-        <text x="600" y="252" text-anchor="middle" font-family="Lalezar, sans-serif" font-size="34" fill="#ffd79a">كشك</text>
-        <circle cx="380" cy="238" r="11" fill="#e3531e" opacity=".85"/>
-        <circle cx="820" cy="238" r="11" fill="#e3531e" opacity=".85"/>
-        <!-- شباك -->
-        <rect x="374" y="288" width="452" height="160" rx="5" fill="#2a1609"/>
-        <rect x="374" y="288" width="452" height="160" rx="5" fill="url(#kioskGlow)" opacity=".7"/>
-        <g>
-          <rect x="382" y="292" width="436" height="4" fill="#5b3418"/>
-          <rect x="382" y="344" width="436" height="4" fill="#5b3418"/>
-          <rect x="382" y="396" width="436" height="4" fill="#5b3418"/>
-        </g>
-        <!-- منتجات الرف الأول -->
-        <g>
-          <rect x="390" y="300" width="26" height="40" rx="3" fill="#ff8a3c"/><rect x="390" y="300" width="26" height="9" rx="3" fill="#ffd79a"/>
-          <rect x="422" y="304" width="22" height="36" rx="3" fill="#5ad2b0"/>
-          <rect x="450" y="300" width="26" height="40" rx="3" fill="#ffd166"/>
-          <rect x="482" y="306" width="20" height="34" rx="3" fill="#e2564a"/>
-          <rect x="508" y="300" width="26" height="40" rx="3" fill="#7fb2ff"/>
-          <rect x="540" y="304" width="22" height="36" rx="3" fill="#c9f26a"/>
-          <rect x="568" y="300" width="26" height="40" rx="3" fill="#ff9ecb"/>
-          <rect x="600" y="306" width="20" height="34" rx="3" fill="#f4e6c9"/>
-          <rect x="626" y="300" width="26" height="40" rx="3" fill="#ff8a3c"/>
-          <rect x="658" y="304" width="22" height="36" rx="3" fill="#5ad2b0"/>
-          <rect x="686" y="300" width="26" height="40" rx="3" fill="#ffd166"/>
-          <rect x="718" y="306" width="20" height="34" rx="3" fill="#e2564a"/>
-          <rect x="744" y="300" width="26" height="40" rx="3" fill="#7fb2ff"/>
-          <rect x="776" y="304" width="22" height="36" rx="3" fill="#c9f26a"/>
-        </g>
-        <!-- الرف التاني -->
-        <g>
-          <rect x="390" y="352" width="30" height="40" rx="3" fill="#ffd166"/><rect x="426" y="356" width="24" height="36" rx="3" fill="#e2564a"/>
-          <rect x="456" y="352" width="30" height="40" rx="3" fill="#8ecae6"/><rect x="492" y="356" width="24" height="36" rx="3" fill="#ff9ecb"/>
-          <rect x="522" y="352" width="30" height="40" rx="3" fill="#c9f26a"/><rect x="558" y="356" width="24" height="36" rx="3" fill="#f4e6c9"/>
-          <rect x="588" y="352" width="30" height="40" rx="3" fill="#ff8a3c"/><rect x="624" y="356" width="24" height="36" rx="3" fill="#5ad2b0"/>
-          <rect x="654" y="352" width="30" height="40" rx="3" fill="#7fb2ff"/><rect x="690" y="356" width="24" height="36" rx="3" fill="#ffd166"/>
-          <rect x="720" y="352" width="30" height="40" rx="3" fill="#e2564a"/><rect x="756" y="356" width="24" height="36" rx="3" fill="#ff9ecb"/>
-        </g>
-        <!-- الرف التالت -->
-        <g>
-          <rect x="390" y="404" width="34" height="40" rx="3" fill="#e2564a"/><rect x="430" y="408" width="28" height="36" rx="3" fill="#ffd166"/>
-          <rect x="464" y="404" width="34" height="40" rx="3" fill="#5ad2b0"/><rect x="504" y="408" width="28" height="36" rx="3" fill="#7fb2ff"/>
-          <rect x="538" y="404" width="34" height="40" rx="3" fill="#ff8a3c"/><rect x="578" y="408" width="28" height="36" rx="3" fill="#f4e6c9"/>
-          <rect x="612" y="404" width="34" height="40" rx="3" fill="#c9f26a"/><rect x="652" y="408" width="28" height="36" rx="3" fill="#ff9ecb"/>
-          <rect x="686" y="404" width="34" height="40" rx="3" fill="#8ecae6"/><rect x="726" y="408" width="28" height="36" rx="3" fill="#ffd166"/>
-        </g>
-        <rect x="374" y="288" width="452" height="160" rx="5" fill="none" stroke="#f6d9a8" stroke-opacity=".25" stroke-width="3"/>
-        <!-- المظلة -->
-        <path d="M330 178h540l-22-52H352z" fill="url(#awning)"/>
-        <rect x="330" y="170" width="540" height="12" rx="6" fill="#0e1c46"/>
-        <g fill="#f4e6c9">
-          <circle cx="352" cy="182" r="11"/><circle cx="414" cy="182" r="11"/><circle cx="476" cy="182" r="11"/>
-          <circle cx="538" cy="182" r="11"/><circle cx="600" cy="182" r="11"/><circle cx="662" cy="182" r="11"/>
-          <circle cx="724" cy="182" r="11"/><circle cx="786" cy="182" r="11"/><circle cx="848" cy="182" r="11"/>
-        </g>
-        <g fill="#e3531e">
-          <circle cx="383" cy="182" r="11"/><circle cx="445" cy="182" r="11"/><circle cx="507" cy="182" r="11"/>
-          <circle cx="569" cy="182" r="11"/><circle cx="631" cy="182" r="11"/><circle cx="693" cy="182" r="11"/>
-          <circle cx="755" cy="182" r="11"/><circle cx="817" cy="182" r="11"/>
-        </g>
-        <rect x="330" y="186" width="540" height="16" fill="#0a0503" opacity=".35"/>
-      </g>
-
-      <!-- تلفزيون -->
-      <g>
-        <rect x="902" y="338" width="182" height="146" rx="16" fill="url(#tvbody)"/>
-        <rect x="918" y="354" width="126" height="102" rx="12" fill="#0b0d15"/>
-        <rect x="924" y="360" width="114" height="90" rx="9" fill="url(#tvscreen)" opacity=".9"/>
-        <rect x="924" y="360" width="114" height="30" rx="9" fill="#fff" opacity=".06"/>
-        <circle cx="1060" cy="378" r="7" fill="#f7d9a8"/><circle cx="1060" cy="404" r="7" fill="#f7d9a8"/>
-        <rect x="1052" y="424" width="20" height="8" rx="4" fill="#8e3a10"/>
-        <path d="M948 338l-38-62m108 62l34-62" stroke="#cfd6e4" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <rect x="916" y="484" width="154" height="12" rx="6" fill="#7d320e"/>
-        <rect x="936" y="496" width="16" height="18" rx="4" fill="#5a2409"/><rect x="1034" y="496" width="16" height="18" rx="4" fill="#5a2409"/>
-      </g>
-
-      <!-- كاسيتات على الأرض -->
-      <g>
-        <g transform="translate(120 500) rotate(-4)">
-          <rect width="186" height="46" rx="6" fill="#141019"/>
-          <rect x="26" y="30" width="132" height="12" rx="2" fill="#d8cbb4" opacity=".9"/>
-          <rect x="26" y="8" width="60" height="8" rx="2" fill="#8f8574" opacity=".6"/>
-        </g>
-        <g transform="translate(150 560) rotate(3)">
-          <rect width="186" height="46" rx="6" fill="#100d15"/>
-          <rect x="26" y="30" width="132" height="12" rx="2" fill="#d8cbb4" opacity=".85"/>
-        </g>
-        <g transform="translate(760 556) rotate(-2)">
-          <rect width="150" height="40" rx="5" fill="#141019"/>
-          <rect x="22" y="26" width="106" height="10" rx="2" fill="#d8cbb4" opacity=".85"/>
-        </g>
-      </g>
-
-      <!-- علبة شوكولاتة على الأرض -->
-      <g transform="translate(430 560) rotate(-3)">
-        <rect width="120" height="34" rx="4" fill="#3a1f10"/>
-        <rect x="10" y="10" width="100" height="14" rx="2" fill="#c98f2e" opacity=".85"/>
-      </g>
-
-      <rect width="1200" height="700" fill="url(#vig)"/>
-    </svg>
-
-    <div class="kiosk__copy reveal">
-      <p class="eyebrow">شارع الجيش · بعد المغرب</p>
-      <h2 id="kiosk-h">حاجة زي إعلان زمان</h2>
-      <p>نفس الشارع، نفس الكشك، والتلفزيون القديم اللي بيشتغل على بطارية.</p>
-    </div>
-  </section>
-
-  <!-- ٦ · التلفزيون -->
-  <section class="card tv" aria-labelledby="tv-h">
-    <div class="tv__set" aria-hidden="true">
-      <div class="tv__cab">
-        <div class="tv__screen">
-          <div class="tv__static"></div>
-          <div class="tv__film">
-            <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="320" height="240" fill="#cdbb9a"/>
-              <circle cx="228" cy="52" r="17" fill="#f2e3c2" opacity=".85"/>
-              <rect y="150" width="320" height="90" fill="#5d4c38"/>
-              <g fill="#4a3d2c" opacity=".85">
-                <rect x="8" y="104" width="34" height="52"/><rect x="46" y="118" width="26" height="38"/>
-                <rect x="80" y="96" width="22" height="60"/><rect x="270" y="112" width="30" height="44"/>
-                <rect x="304" y="122" width="16" height="34"/>
-              </g>
-              <g stroke="#3b3021" stroke-width="2" fill="none" opacity=".7">
-                <path d="M120 150v-34m-8 8l8-10 8 10m-8-6l-9 12m9-12l9 12"/>
-              </g>
-              <g fill="#2f2618">
-                <rect x="146" y="128" width="54" height="18" rx="6"/>
-                <rect x="156" y="116" width="30" height="14" rx="5"/>
-                <circle cx="158" cy="148" r="6"/><circle cx="190" cy="148" r="6"/>
-              </g>
-              <rect y="150" width="320" height="2" fill="#241c12" opacity=".6"/>
-            </svg>
-          </div>
-          <div class="tv__scan"></div>
-          <div class="tv__vignette"></div>
-        </div>
-        <div class="tv__panel">
-          <i class="tv__knob"></i>
-          <i class="tv__knob tv__knob--sm"></i>
-          <span class="tv__grille"></span>
-        </div>
-      </div>
-      <div class="tv__base"><i></i><i></i></div>
-      <p class="tv__brand" data-k="brand">كاتاكيتو</p>
-    </div>
-
-    <div class="tv__copy reveal">
-      <p class="eyebrow">قناة ٢</p>
-      <h2 id="tv-h">فيلم الأسبوع</h2>
-      <p>اضغط على الزرار، وشوف اللي كان بيتفرج عليه زمان.</p>
-      <button class="btn btn--ghost" id="tvBtn" type="button" aria-pressed="false">شغّل التلفزيون</button>
-    </div>
-  </section>
-
-  <!-- ٧ · العلبة -->
   <section class="products" id="order" aria-labelledby="prod-h">
     <div class="products__head reveal">
-      <p class="eyebrow">العلبة</p>
-      <h2 id="prod-h">اختار القرمشة</h2>
+      <p class="eyebrow">المنتجات</p>
+      <h2 id="prod-h">اختار اللي يعجبك</h2>
     </div>
     <div class="grid">
       <article class="pcard reveal">
-        <div class="mini-bar mini-bar--classic" aria-hidden="true"><i></i><span>كاتاكيتو</span></div>
+        <img class="pcard__img" src="p1.webp" alt="كاتاكيتو كلاسيك" width="1024" height="1024" loading="lazy">
+        <span class="pcard__tag">كلاسيك</span>
         <h3 data-k="p0.name">كاتاكيتو كلاسيك</h3>
-        <p data-k="p0.desc">شوكولاتة بلجيكي بالبسكويت المقرمش.</p>
-        <div class="pcard__foot"><b data-k="p0.price">٤٥ ج</b><a class="btn" data-k="p0.order" data-order="كاتاكيتو كلاسيك" href="#">اطلب</a></div>
+        <p data-k="p0.desc">بار شوكولاتة بالحليب مع بسكويت مقرمش. وزن ٤٠ جرام.</p>
+        <div class="pcard__foot"><b data-k="p0.price">٤٥ ج</b><a class="btn" data-k="p0.order" data-order="كاتاكيتو كلاسيك" href="#order">اطلب</a></div>
       </article>
-      <article class="pcard reveal">
-        <div class="mini-bar mini-bar--hazel" aria-hidden="true"><i></i><span>كاتاكيتو</span></div>
+<article class="pcard reveal">
+        <img class="pcard__img" src="p2.webp" alt="كاتاكيتو بندق" width="1024" height="1024" loading="lazy">
+        <span class="pcard__tag">بندق</span>
         <h3 data-k="p1.name">كاتاكيتو بندق</h3>
-        <p data-k="p1.desc">شوكولاتة بالبندق المحمص وقطع كرملة.</p>
-        <div class="pcard__foot"><b data-k="p1.price">٦٥ ج</b><a class="btn" data-k="p1.order" data-order="كاتاكيتو بندق" href="#">اطلب</a></div>
+        <p data-k="p1.desc">شوكولاتة بالحليب مع بندق محمص وقطع كرملة. وزن ٦٠ جرام.</p>
+        <div class="pcard__foot"><b data-k="p1.price">٦٥ ج</b><a class="btn" data-k="p1.order" data-order="كاتاكيتو بندق" href="#order">اطلب</a></div>
       </article>
-      <article class="pcard reveal">
-        <div class="mini-bar mini-bar--dark" aria-hidden="true"><i></i><span>كاتاكيتو</span></div>
-        <h3 data-k="p2.name">كاتاكيتو دارك ٧٠٪</h3>
-        <p data-k="p2.desc">دارك بلجيكي بكرملة مالح وملح البحر.</p>
-        <div class="pcard__foot"><b data-k="p2.price">٥٥ ج</b><a class="btn" data-k="p2.order" data-order="كاتاكيتو دارك ٧٠٪" href="#">اطلب</a></div>
+<article class="pcard reveal">
+        <img class="pcard__img" src="p3.webp" alt="علبة كاتاكيتو هدايا" width="1024" height="1024" loading="lazy">
+        <span class="pcard__tag">هدية</span>
+        <h3 data-k="p2.name">علبة كاتاكيتو هدايا</h3>
+        <p data-k="p2.desc">تسع كور شوكولاتة مغلفة بالدهبي في علبة كرتون. مناسبة للهدايا.</p>
+        <div class="pcard__foot"><b data-k="p2.price">١٤٠ ج</b><a class="btn" data-k="p2.order" data-order="علبة كاتاكيتو هدايا" href="#order">اطلب</a></div>
       </article>
     </div>
   </section>
 
-  <!-- ٨ · اطلب -->
   <section class="card cta" aria-labelledby="cta-h">
     <div class="cta__glow" aria-hidden="true"></div>
     <div class="cta__copy reveal">
-      <h2 id="cta-h">خد القرمشة معاك</h2>
-      <p data-k="delivery">توصيل في إسكندرية والقاهرة. الطلب على واتساب في دقيقة.</p>
+      <p class="eyebrow">الطلب</p>
+      <h2 id="cta-h">إزاي تطلب؟</h2>
+      <ol class="cta__steps">
+        <li><b>١. اختار المنتج</b><span>من الكروت اللي فوق.</span></li>
+        <li><b>٢. اضغط «اطلب»</b><span>هنستلم طلبك على طول.</span></li>
+        <li><b>٣. بنكلمك ونوصّل</b><span>بنأكد الطلب والعنوان، والتوصيل في نفس اليوم جوه إسكندرية.</span></li>
+      </ol>
       <div class="cta__actions">
-        <a class="btn btn--solid" data-order="علبة كاتاكيتو" href="#">اطلب على واتساب</a>
-        <a class="btn btn--ghost" href="tel:+201000000000" dir="ltr"><span data-k="phonePretty">0100 000 0000</span></a>
+        <a class="btn btn--solid" href="#order">شوف المنتجات واطلب</a>
       </div>
     </div>
   </section>
 
-</main>
+  </main>
 
 <footer class="foot">
   <span class="foot__brand">كاتاكيتو</span>
