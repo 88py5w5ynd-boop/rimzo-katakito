@@ -108,6 +108,79 @@ section{padding:clamp(36px,7.5vw,70px) 0}
 .bar .btn{flex:1}
 @media(max-width:760px){.bar{display:flex}}
 </style>
+
+<style id="choco">
+:root{
+  --bg:#241209; --ink:#F6E7D6; --muted:#C9AE95; --card:#F7EADA;
+  --cocoa:#2C160C; --rose:#C98A4B; --rose-soft:#4A2A1C; --gold:#E0B26A;
+  --line:rgba(224,178,106,.22);
+}
+body{
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 620px at 15% -8%, #4B2A19 0%, rgba(75,42,25,0) 62%),
+    radial-gradient(900px 520px at 92% 6%, #3B2013 0%, rgba(59,32,19,0) 58%),
+    radial-gradient(1200px 700px at 50% 108%, #361C0F 0%, rgba(54,28,15,0) 60%),
+    #241209;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.06'/></svg>");
+}
+main,header,footer{position:relative;z-index:1}
+.head{background:rgba(36,18,9,.86);border-bottom:1px solid var(--line)}
+.brand{color:#F6E7D6}
+.brand span{background:var(--gold)}
+.nav{color:var(--muted)}
+.nav a:hover{color:#fff}
+h1,h2,h3{color:#F9EDDD}
+.tag{background:rgba(224,178,106,.16);color:var(--gold)}
+.btn--main{background:linear-gradient(160deg,#C98A4B,#8A4B22);color:#2A1408}
+.btn--ghost{background:rgba(255,255,255,.1);color:#F6E7D6;border-color:rgba(255,255,255,.35)}
+.btn--rose{background:linear-gradient(160deg,#E0B26A,#C98A4B);color:#2A1408}
+/* hero fills the screen, copy sits on the chocolate */
+.hero{padding:0}
+.hero-media{position:relative;border-radius:0 0 34px 34px;overflow:hidden;box-shadow:none}
+.hero-media img{width:100%;height:min(86svh,760px);object-fit:cover;object-position:center 45%}
+.hero-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(24,11,5,.96) 6%,rgba(24,11,5,.72) 42%,rgba(24,11,5,.25) 70%,rgba(24,11,5,.45))}
+.hero-copy{position:absolute;inset:auto 0 0 0;z-index:2;padding:clamp(18px,5vw,44px) clamp(16px,5vw,44px) clamp(26px,7vw,54px);max-width:760px}
+.hero-copy h1{margin-top:12px}
+.hero-copy p{margin-top:12px;color:#E6D2BD;max-width:44ch;font-size:clamp(15px,3.9vw,18px)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero-card{display:none}
+/* facts strip on dark */
+.fact{background:rgba(247,234,218,.94);border-color:transparent;color:#4A2A1C}
+.fact b{color:#2C160C}
+/* cream cards keep dark text */
+.prod{background:var(--card);border-color:transparent;box-shadow:0 22px 44px -34px rgba(0,0,0,.9)}
+.prod h3{color:#2C160C}
+.prod p{color:#6B4A34}
+.prod .price{color:#8A4B22}
+.prod button{background:#F1DCC4;border-color:rgba(44,22,12,.16);color:#2C160C}
+.sec-head p{color:var(--muted)}
+.split li{color:#EEDCCA}
+.split li::before{background:#4A2A1C;box-shadow:inset 0 0 0 4px #241209,0 0 0 1px var(--line)}
+.split img{box-shadow:0 30px 60px -36px rgba(0,0,0,.95)}
+.step{background:rgba(247,234,218,.96);border-color:transparent}
+.step h3{color:#2C160C}
+.step p{color:#6B4A34}
+.step::before{background:linear-gradient(160deg,#E0B26A,#C98A4B);color:#2A1408}
+/* chocolate-drip dividers */
+section{position:relative}
+section[id]:before{
+  content:'';position:absolute;top:-1px;left:0;right:0;height:26px;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26' preserveAspectRatio='none'><path d='M0 0h240v10c-14 0-18 12-30 12s-16-12-30-12-18 14-32 14-18-14-32-14-18 10-30 10-18-10-32-10-18 12-32 12-22-12-22-12z' fill='%2333190C' opacity='0.55'/></svg>") center top/240px 26px repeat-x;
+}
+.order{background:linear-gradient(165deg,#4A2413,#2A1408);border:1px solid var(--line)}
+.form label{color:#DCC4AC}
+.form input,.form select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.note{color:#C0A68C}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot strong{color:var(--gold)}
+.bar{background:rgba(36,18,9,.96);border-top:1px solid var(--line)}
+.toast{background:#F7EADA;color:#2C160C}
+@media(max-width:760px){.hero-media img{height:min(78svh,620px)}}
+</style>
 </head>
 <body>
 <header class="head">
@@ -124,19 +197,21 @@ section{padding:clamp(36px,7.5vw,70px) 0}
 </header>
 
 <main>
-  <div class="wrap hero">
+  <div class="hero">
     <div class="hero-media">
       <img src="k2-hero.webp" alt="بارات شوكولاتة بلدي بالفستق والملح البحري مكوّمة على خلفية بني" width="1000" height="1250" fetchpriority="high">
-    </div>
-    <div class="hero-card">
-      <span class="tag">معمولة بإيد في إسكندرية</span>
-      <h1>شوكولاتة بلدي<br>بفستق وبندق</h1>
-      <p>بنحمّص الفستق والبندق، بنعمل الشوكولاتة على دفعات صغيرة، وبنلفّها بإيدينا. مفيش مواد حافظة، وكل بار بيتعمل قبل ما توصلك بيومين.</p>
-      <div class="hero-cta">
-        <a class="btn btn--main" href="#prods">شوف المنيو</a>
-        <a class="btn btn--ghost" href="#order">اطلب علبة</a>
+      <div class="hero-copy">
+        <span class="tag">معمولة بإيد في إسكندرية</span>
+        <h1>شوكولاتة بلدي<br>بفستق وبندق</h1>
+        <p>بنحمّص الفستق والبندق، بنعمل الشوكولاتة على دفعات صغيرة، وبنلفّها بإيدينا. مفيش مواد حافظة، وكل بار بيتعمل قبل ما توصلك بيومين.</p>
+        <div class="hero-cta">
+          <a class="btn btn--rose" href="#prods">شوف المنيو</a>
+          <a class="btn btn--ghost" href="#order">اطلب علبة</a>
+        </div>
       </div>
     </div>
+  </div>
+  <div class="wrap">
     <div class="facts">
       <div class="fact"><div><b>توصيل في نفس اليوم</b>لكل إسكندرية</div></div>
       <div class="fact"><div><b>دفعات صغيرة</b>بنعملها يوم الطلب</div></div>
